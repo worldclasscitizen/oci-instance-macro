@@ -26,7 +26,7 @@ This project is a maintained fork of [mohankumarpaluru/oracle-freetier-instance-
 1. Go to the [Oracle Cloud sign-up page](https://signup.cloud.oracle.com) and create an account.
 2. During sign-up you pick a **home region**. This cannot be changed later, and Always Free resources are usually tied to it, so choose the region you actually want to use. Capacity for free ARM instances is much tighter in some regions (for example `ap-tokyo-1` Tokyo) than others.
 3. A credit/debit card is required for identity verification, but you stay on the free tier as long as you only use Always Free resources.
-4. Your tenancy includes Always Free resources like 4 OCPU / 24 GB of ARM (Ampere A1), two AMD Micro instances, and 200 GB of block storage.
+4. Your tenancy includes Always Free resources like 2 OCPU / 12 GB of ARM (Ampere A1), two AMD Micro instances, and 200 GB of block storage.
 
 The script itself costs nothing to run - it only makes API calls against your existing tenancy.
 
@@ -126,13 +126,13 @@ The script rejects values that contain spaces, so use paths without spaces (forw
 
 ### OCPU and memory
 
-For the ARM shape the script uses **2 OCPU / 12 GB** by default, which is comfortably inside the Always Free limit (4 OCPU / 24 GB total per tenancy). To change it, edit `main.py` and look for this line:
+For the ARM shape the script uses **2 OCPU / 12 GB** by default, which is the current Always Free limit for ARM (Ampere A1) - OCI changed it from 4 OCPU / 24 GB. To change it, edit `main.py` and look for this line:
 
 ```python
 shape_config = oci.core.models.LaunchInstanceShapeConfigDetails(ocpus=2, memory_in_gbs=12)
 ```
 
-Keep the totals within the free tier: `ocpus` x all ARM instances you run plus `memory_in_gbs` must stay at or below 4 OCPU / 24 GB.
+Keep the totals within the free tier: `ocpus` across all ARM instances you run plus `memory_in_gbs` must stay at or below 2 OCPU / 12 GB. Since the default already uses the full free allowance, you cannot run additional ARM capacity in the same tenancy without raising the shape below the limit.
 
 ## 4. Create your SSH key
 
