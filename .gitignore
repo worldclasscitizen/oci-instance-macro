@@ -1,0 +1,24 @@
+# OCI secrets and local configuration - NEVER commit these
+oci.env
+oci.env.bak
+oci_config
+*.pem
+*.key
+*_private
+id_rsa
+id_rsa.pub
+
+# Runtime artifacts
+*.log
+macro_run.out
+INSTANCE_CREATED
+images_list.json
+ERROR_IN_CONFIG.log
+UNHANDLED_ERROR.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/

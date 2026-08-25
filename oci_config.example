@@ -1,0 +1,11 @@
+[DEFAULT]
+# Your user OCID: click your profile icon (top right) -> My profile
+user=ocid1.user.oc1..REPLACE_WITH_YOUR_USER_OCID
+# API key fingerprint shown when you added the API key
+fingerprint=REPLACE_WITH_YOUR_API_KEY_FINGERPRINT
+# Your tenancy OCID: click your profile icon -> Tenancy
+tenancy=ocid1.tenancy.oc1..REPLACE_WITH_YOUR_TENANCY_OCID
+# Region identifier, e.g. ap-tokyo-1, ap-seoul-1, ap-singapore-1, us-ashburn-1
+region=ap-tokyo-1
+# Absolute path to the private key that matches your API key
+key_file=/absolute/path/to/oci_api_private_key.pem
